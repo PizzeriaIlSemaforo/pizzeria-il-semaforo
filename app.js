@@ -167,3 +167,43 @@
     img.addEventListener('error', () => img.classList.add('photo-unavailable'));
   });
 })();
+
+// ===== NATALE — sole decorazioni, rimovibili da questo punto =====
+(() => {
+  'use strict';
+  const hero = document.querySelector('.home-hero, .page-hero');
+  if (!hero || hero.querySelector('.semaforo-xmas-layer')) return;
+
+  const layer = document.createElement('div');
+  layer.className = 'semaforo-xmas-layer';
+  layer.setAttribute('aria-hidden', 'true');
+
+  const lights = document.createElement('div');
+  lights.className = 'semaforo-xmas-lights';
+  const colors = ['#ffe2a2', '#f4a35e', '#f16e67', '#a8d7b2', '#fff0bd'];
+  for (let i = 0; i < 44; i++) {
+    const light = document.createElement('span');
+    light.className = 'semaforo-xmas-light';
+    light.style.setProperty('--xmas-light', colors[i % colors.length]);
+    lights.appendChild(light);
+  }
+  layer.appendChild(lights);
+
+  const snow = document.createElement('div');
+  snow.className = 'semaforo-xmas-snow';
+  for (let i = 0; i < 72; i++) {
+    const flake = document.createElement('span');
+    flake.className = 'semaforo-xmas-flake';
+    flake.style.setProperty('--xmas-left', `${Math.random() * 100}%`);
+    flake.style.setProperty('--xmas-size', `${2 + Math.random() * 5}px`);
+    flake.style.setProperty('--xmas-speed', `${7 + Math.random() * 9}s`);
+    flake.style.setProperty('--xmas-delay', `${-Math.random() * 16}s`);
+    flake.style.setProperty('--xmas-opacity', `${0.48 + Math.random() * 0.47}`);
+    flake.style.setProperty('--xmas-static', `${Math.random() * 100}%`);
+    snow.appendChild(flake);
+  }
+  layer.appendChild(snow);
+
+  hero.appendChild(layer);
+})();
+// ===== FINE DECORAZIONI NATALIZIE =====
