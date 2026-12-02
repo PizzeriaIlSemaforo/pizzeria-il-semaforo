@@ -312,4 +312,4 @@ dialog{border:0;padding:0;max-width:calc(100% - 30px)}dialog::backdrop{backgroun
 .formula-price span{font-size:15px;color:#d0d9cf}
 
 /* Chi siamo: meno spazio sopra le teste, più volti in primo piano. */
-.page-hero.about-hero .page-hero-photo{object-position:center 60%;}
+.page-hero.about-hero .page-hero-photo{object-position:center 54%;}
