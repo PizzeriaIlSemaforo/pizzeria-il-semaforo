@@ -272,21 +272,44 @@ dialog{border:0;padding:0;max-width:calc(100% - 30px)}dialog::backdrop{backgroun
 }
 
 /* ===== NATALE — sole decorazioni, rimovibili da questo punto ===== */
+
 .semaforo-xmas-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;user-select:none}
 .semaforo-xmas-lights{position:absolute;top:0;left:0;width:100%;height:34px;display:flex;justify-content:space-around;overflow:hidden}
 .semaforo-xmas-light{position:relative;flex:0 0 42px;height:24px;border-top:1px solid rgba(157,181,137,.7);border-radius:0 0 50% 50%;background:radial-gradient(ellipse at 50% 0,transparent 58%,rgba(157,181,137,.65) 60%,transparent 66%);transform:translateY(-8px)}
 .semaforo-xmas-light::before{content:'';position:absolute;left:calc(50% - 2px);top:18px;width:4px;height:5px;border-radius:1px;background:#627b5d}
 .semaforo-xmas-light::after{content:'';position:absolute;left:calc(50% - 3.5px);top:22px;width:7px;height:10px;border-radius:55% 55% 48% 48%;background:var(--xmas-light);box-shadow:0 0 7px 2px var(--xmas-light),0 0 17px 3px var(--xmas-light);opacity:.94}
-.semaforo-xmas-snow{position:absolute;inset:0;overflow:hidden}
-.semaforo-xmas-flake{position:absolute;top:-14px;height:100%;width:var(--xmas-size);left:var(--xmas-left);animation:semaforo-xmas-fall var(--xmas-speed) linear var(--xmas-delay) infinite;opacity:var(--xmas-opacity)}
-.semaforo-xmas-flake::before{content:'';display:block;width:var(--xmas-size);height:var(--xmas-size);border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(255,255,255,.55)}
-@keyframes semaforo-xmas-fall{0%{transform:translate(0,-2%)}50%{transform:translate(20px,52%)}100%{transform:translate(-12px,106%)}}
 @media(max-width:1100px){.semaforo-xmas-light{flex-basis:40px}}
-@media(max-width:680px){.semaforo-xmas-light{flex-basis:35px}.semaforo-xmas-flake:nth-child(n+33){display:none}}
-@media(prefers-reduced-motion:reduce){.semaforo-xmas-flake{animation:none;top:var(--xmas-static)}}
+@media(max-width:680px){.semaforo-xmas-light{flex-basis:35px}}
+
+.semaforo-xmas-light::after{width:5px;height:8px;box-shadow:0 0 7px 1px var(--xmas-light),0 0 13px 2px var(--xmas-light)}
+.semaforo-xmas-lights{height:36px;opacity:.88}
+.semaforo-xmas-light{border-top-color:#87917b}
+.semaforo-xmas-snow{display:none}
+.festive-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;user-select:none}
+.festive-flake{position:absolute;left:var(--left);top:0;width:var(--size);height:var(--size);border-radius:50%;background:#fff;box-shadow:0 0 4px #fff8;opacity:var(--opacity);animation:holidayfall var(--time) linear var(--delay) infinite}
+.festive-snow{--distance:700px}.festive-snow.light{--distance:650px}.festive-snow.light .festive-flake{box-shadow:0 0 2px #8b785d55;background:#fff;opacity:calc(var(--opacity)*.76)}
+@keyframes holidayfall{from{transform:translate(0,-12px)}to{transform:translate(15px,var(--distance))}}
+.festive-host,.home-welcome,.home-offer,.detail-bar,.footer{position:relative}
+.festive-ornaments{position:absolute;right:4.7%;top:0;width:173px;height:155px;z-index:1;pointer-events:none;filter:drop-shadow(0 3px 4px #0005)}
+
+
+.festive-emblem{display:inline-flex;vertical-align:middle;align-items:center;margin-left:12px;width:55px;height:24px;color:#94764d}
+.festive-emblem svg{width:100%;height:100%}.home-welcome .eyebrow,.home-offer .eyebrow{display:flex;align-items:center}
+.festive-divider{position:absolute;top:0;left:50%;transform:translateX(-50%);width:170px;height:26px;pointer-events:none;z-index:1;color:#b38d50}
+.footer .festive-divider{color:#d8b67e}
+@media(max-width:680px){.festive-ornaments{right:5px;width:92px;height:100px;opacity:.8}.festive-emblem{width:44px}.festive-divider{width:130px}.festive-snow .festive-flake:nth-child(n+26){display:none}}
+@media(prefers-reduced-motion:reduce){.festive-flake{animation:none;top:var(--static)}}
+
+.footer-brand .festive-greeting{display:flex;align-items:center;gap:6px;margin:12px 0 0;color:#d9bd87;font:italic 400 14px/1.4 'Playfair Display',Georgia,serif;letter-spacing:normal}
+.footer-brand .festive-greeting span{font:inherit;letter-spacing:normal;color:inherit;text-transform:none}
+.festive-greeting svg{width:12px;height:12px;flex:none;color:#d9bd87}
+.festive-paused .festive-flake{animation-play-state:paused}
 /* ===== FINE DECORAZIONI NATALIZIE ===== */
 
 /* Prezzo confermato della formula giro pizza */
 .formula-panel .formula-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:20px 0 0;color:var(--gold-light);line-height:1.1}
 .formula-price strong{font-family:'Playfair Display',Georgia,serif;font-size:clamp(48px,6vw,68px);font-weight:600;letter-spacing:-.04em}
 .formula-price span{font-size:15px;color:#d0d9cf}
+
+/* Chi siamo: meno spazio sopra le teste, più volti in primo piano. */
+.page-hero.about-hero .page-hero-photo{object-position:center 60%;}
